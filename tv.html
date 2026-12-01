@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TrucBlog TV Pro v50 · Giao diện tinh gọn, Avatar sắc nét, Tối ưu tốc độ</title>
+<title>Xem TiVi · Trực Blog</title>
 <link crossorigin="anonymous" href="https://cdn.jsdelivr.net" rel="preconnect">
 <link href="https://vtvgolive-failover.vtvdigital.vn" rel="preconnect">
 <link href="https://live.thvli.vn" rel="preconnect">
@@ -12,7 +12,7 @@
 </head>
 <body>
 <!-- TrucBlog TV Pro v50 · Nút gọn chuyên nghiệp, Avatar thương hiệu sắc nét, Tối ưu tốc độ, Thông báo cập nhật tự ẩn -->
-<div aria-label="Trực Blog TV" class="dark-theme" data-device="pc" id="tv-pro-app">
+<div aria-label="Xem TiVi" class="dark-theme" data-device="pc" id="tv-pro-app">
   <div class="tv-app-container">
     <main aria-label="Trình phát truyền hình" class="tv-main-stage">
       <div aria-label="Khung phát TV" id="tv-player-wrapper" tabindex="0">
@@ -68,7 +68,7 @@
           <div class="tv-hud-copy">
             <div class="tv-hud-top-row">
               <span class="tv-hud-ch-pill" id="tv-hud-channel">CH 01</span>
-              <strong id="tv-hud-title">TrucBlog TV</strong>
+              <strong id="tv-hud-title">Xem TiVi</strong>
             </div>
             <span class="tv-hud-sub" id="tv-hud-sub">Đang kết nối...</span>
           </div>
@@ -181,18 +181,18 @@
       </div>
     </main>
 
+    <div aria-hidden="true" id="tv-edge-trigger" title="Rê chuột vào đây để mở menu kênh"></div>
     <aside aria-label="Điều khiển và danh sách kênh" class="tv-sidebar-panel">
       <header id="tv-app-header">
         <div class="brand-wrap">
-          <a aria-label="Trực Blog TV — về trang chủ" class="brand" href="https://www.trucblog.com/p/tv.html" id="tv-home-brand" title="Live TV"><span class="live-dot"></span><span>Trực Blog TV</span></a>
-          <a aria-label="Trang chủ Trực Blog" class="brand-home-link" href="https://www.trucblog.com/" id="tv-blog-home-link" title="Trang chủ Trực Blog"><span class="version">Trang chủ</span></a>
+          <a aria-label="Xem TiVi — về trang chủ" class="brand" href="https://www.trucblog.com/p/tv.html" id="tv-home-brand" title="Xem TiVi"><span class="live-dot"></span><span>Xem TiVi</span></a>
         </div>
         <div class="header-actions-right">
           <button aria-label="Đổi chế độ thiết bị (Tự động / PC / Mobile / Smart TV)" id="tv-device-mode-btn" title="Chế độ thiết bị: Tự động / PC / Mobile / Smart TV (Phím T)" type="button">✨ Tự động</button>
           <button aria-label="Kiểm tra cập nhật phần mềm" id="tv-app-update-btn" title="Cập nhật phần mềm (v5.0.0)" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button>
           <button aria-label="Cài đặt" aria-controls="tv-settings-panel" aria-expanded="false" id="tv-settings-btn" title="Mở/đóng Cài đặt" type="button">⚙</button>
           <button aria-label="Đổi giao diện sáng tối" id="tv-theme-btn" title="Giao diện sáng/tối" type="button">☾</button>
-          <button aria-label="Về trang chủ TrucBlog.com" id="tv-global-close" title="Về trang chủ TrucBlog.com" type="button">⌂ <span class="tv-close-label">Trang chủ</span></button>
+          <button aria-label="Về trang chủ TrucBlog.com" id="tv-global-close" title="Về trang chủ TrucBlog.com" type="button">⌂</button>
         </div>
       </header>
 
@@ -278,6 +278,7 @@
         </div>
         <label><input checked="" id="tv-auto-next" type="checkbox" /> Tự thử Server dự phòng, sau đó chuyển kênh tốt gần nhất nếu vẫn lỗi</label>
         <label><input checked="" id="tv-nearest-good" type="checkbox" /> Ưu tiên Server và kênh từng phát mượt nhất</label>
+        <label><input checked="" id="tv-auto-expand" type="checkbox" /> Tự mở rộng toàn khung hình khi chọn kênh</label>
         <label><input checked="" id="tv-auto-hide" type="checkbox" /> Tự ẩn thanh công cụ trên màn hình phát</label>
         <label><input id="tv-auto-audit" type="checkbox" /> Tự kiểm tra tín hiệu IPTV-org nền</label>
         <label><input checked="" id="tv-auto-prune" type="checkbox" /> Tự loại các kênh IPTV-org lỗi đã xác nhận nhiều lần</label>
@@ -346,7 +347,7 @@
         <strong id="tv-update-title">⬇ Cập nhật phần mềm</strong>
         <button aria-label="Đóng hộp thoại cập nhật" id="tv-update-close" type="button">✕</button>
       </div>
-      <div class="tv-update-meta">TrucBlog TV Pro · Phiên bản <strong id="tv-update-cur-ver">5.0.0</strong> · Tác giả: <strong>Trực Blog</strong></div>
+      <div class="tv-update-meta">Xem TiVi · Phiên bản <strong id="tv-update-cur-ver">5.0.0</strong> · Tác giả: <strong>Trực Blog</strong></div>
       <div class="tv-update-progress" aria-hidden="true"><span id="tv-update-bar"></span></div>
       <div class="tv-update-status" id="tv-update-status" aria-live="polite">Đang chuẩn bị kiểm tra...</div>
       <div class="tv-update-notes" hidden="" id="tv-update-notes"></div>
@@ -663,7 +664,6 @@ body.tv-app-active > :not(#tv-pro-app):not(script):not(style):not(link),
 #tv-pro-app #tv-app-header #tv-device-mode-btn{max-width:74px;padding:0 5px;font-size:10.5px;border-color:rgba(56,189,248,.35);color:#38bdf8;overflow:hidden;text-overflow:ellipsis}
 #tv-pro-app.light-theme #tv-app-header #tv-device-mode-btn{color:#0284c7}
 #tv-pro-app #tv-app-header #tv-global-close{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.1);font-size:13px;padding:0 7px}
-#tv-pro-app #tv-app-header .tv-close-label{display:none}
 
 /* Menu 6 nút lọc kênh — lưới 3x2 nhỏ gọn, đối xứng */
 #tv-pro-app #tv-filter-tools{display:flex;flex-direction:column;gap:6px}
@@ -834,9 +834,19 @@ body.tv-app-active > :not(#tv-pro-app):not(script):not(style):not(link),
 #tv-pro-app .tv-empty-list{padding:22px 12px;text-align:center;color:var(--text-sub);font-size:12.5px;line-height:1.5}
 #tv-pro-app #tv-list-footer{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--btn-border);padding-top:6px;font-size:11px;font-weight:600;color:var(--text-sub)}
 
-/* Chế độ rạp hát */
+/* Chế độ rạp hát + Menu nổi trượt thông minh khi rê chuột mép phải */
+#tv-pro-app #tv-edge-trigger{display:none;position:fixed;top:0;right:0;width:16px;height:100%;z-index:55;background:transparent}
+#tv-pro-app.panel-collapsed #tv-edge-trigger{display:block}
 #tv-pro-app.panel-collapsed .tv-app-container{grid-template-columns:minmax(0,1fr);gap:0}
-#tv-pro-app.panel-collapsed .tv-sidebar-panel{display:none}
+#tv-pro-app.panel-collapsed .tv-sidebar-panel{
+  position:fixed;top:8px;right:8px;bottom:8px;width:clamp(330px,26vw,410px);max-width:calc(100vw - 16px);
+  z-index:60;box-shadow:-12px 0 38px rgba(0,0,0,.62);
+  transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .18s ease
+}
+#tv-pro-app.panel-collapsed.sidebar-peek .tv-sidebar-panel{
+  transform:translateX(0);opacity:1;pointer-events:auto
+}
 
 /* Hộp thoại Danh sách kênh nhanh */
 #tv-pro-app #tv-quick-backdrop{display:none!important}
@@ -947,7 +957,6 @@ body.tv-app-active > :not(#tv-pro-app):not(script):not(style):not(link),
 #tv-pro-app[data-device="tv"] #tv-smart-bottom-dock{display:flex}
 #tv-pro-app[data-device="tv"] #tv-overlay-actions button{width:38px;min-width:38px;height:38px;font-size:18px}
 #tv-pro-app[data-device="tv"] #tv-app-header .header-actions-right button{height:34px;min-height:34px;min-width:34px;font-size:12.5px}
-#tv-pro-app[data-device="tv"] #tv-app-header .tv-close-label{display:inline}
 #tv-pro-app[data-device="tv"] #tv-app-header #tv-device-mode-btn{max-width:120px}
 #tv-pro-app[data-device="tv"] .header-tools button{height:36px;min-height:36px;font-size:12.5px}
 #tv-pro-app[data-device="tv"] .tv-channel-card{min-height:56px}
@@ -1046,7 +1055,7 @@ var staticDb = [
       { name: "Midnight Pulp", desc: "IPTV · Kinh Dị & Hành Động", tag: "PULP", topic: "movies", world: true, worldCategory: "movies", types: ["hls"], urls: ["https://amg00028-cinedigm-midnightpulp-samsungus.amagi.tv/playlist.m3u8"] },
       { name: "24/7 Hollywood Movies", desc: "IPTV · Phim Điện Ảnh 24/7", tag: "24H", topic: "movies", world: true, worldCategory: "movies", types: ["hls"], urls: ["https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8"] },
       { name: "My Cinema Europe", desc: "IPTV · Điện Ảnh Châu Âu", tag: "CINEMA", topic: "movies", world: true, worldCategory: "movies", types: ["hls"], urls: ["https://op-group1-densxvisionhd-1.dens.tv/h/h18/index.m3u8"] },
-      { name: "Harry Potter 24/7", desc: "Thế giới Phù thủy Harry Potter", tag: "HP", topic: "movies", ytChannel: "harrypotter", types: ["iframe"], urls: ["https://www.youtube-nocookie.com/embed/7kguwrO1lfY?autoplay=1&enablejsapi=1"] }
+      { name: "Harry Potter 24/7", desc: "Thế giới Phù thủy Harry Potter", tag: "HP", topic: "movies", ytChannel: "harrypotter", types: ["iframe"], urls: ["https://www.youtube.com/embed/7kguwrO1lfY?autoplay=1&enablejsapi=1"] }
     ]
   },
   {
@@ -1076,31 +1085,31 @@ var staticDb = [
       { name: "SCTV 19", desc: "Hoạt hình & Thiếu nhi", tag: "SCTV19", topic: "kids", vietnam: true, types: ["hls"], urls: ["https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv19/master.m3u8"] },
       { name: "Aniplus Asia HD", desc: "IPTV · Hoạt hình Anime Nhật Bản", tag: "ANIP", topic: "kids", world: true, worldCategory: "animation", types: ["hls"], urls: ["https://amg18481-amg18481c1-amgplt0352.playout.now3.amagi.tv/playlist/amg18481-amg18481c1-amgplt0352/playlist.m3u8"] },
       { name: "ToonGoggles HD", desc: "IPTV · Hoạt hình Trẻ em", tag: "TOON", topic: "kids", world: true, worldCategory: "animation", types: ["hls"], urls: ["https://amg01329-otterainc-toongoggles-samsungau-ad-4c.amagi.tv/playlist/amg01329-otterainc-toongoggles-samsungau/playlist.m3u8"] },
-      { name: "Mr Bean Animated", desc: "IPTV · Hoạt hình Mr Bean 24/7", tag: "BEAN", topic: "kids", world: true, worldCategory: "animation", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8", "https://www.youtube-nocookie.com/embed/S_71wzZMf0M?autoplay=1&enablejsapi=1"] },
-      { name: "TOM and JERRY Live", desc: "Hoạt hình Kinh điển WB Kids", tag: "TOM", topic: "kids", ytChannel: "wbkids", types: ["iframe"], urls: ["https://www.youtube-nocookie.com/embed/rEKifG2XUZg?autoplay=1&enablejsapi=1"] }
+      { name: "Mr Bean Animated", desc: "IPTV · Hoạt hình Mr Bean 24/7", tag: "BEAN", topic: "kids", world: true, worldCategory: "animation", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8", "https://www.youtube.com/embed/S_71wzZMf0M?autoplay=1&enablejsapi=1"] },
+      { name: "TOM and JERRY Live", desc: "Hoạt hình Kinh điển WB Kids", tag: "TOM", topic: "kids", ytChannel: "wbkids", types: ["iframe"], urls: ["https://www.youtube.com/embed/rEKifG2XUZg?autoplay=1&enablejsapi=1"] }
     ]
   },
   {
     group: "🌿 Khám phá, Thiên nhiên & Khoa học",
     list: [
       { name: "ZooMoo HD", desc: "IPTV · Thế giới Động vật Hoang dã", tag: "ZOOMOO", topic: "nature", world: true, worldCategory: "animals", types: ["hls"], urls: ["https://zoomoo-samsungau.amagi.tv/playlist.m3u8"] },
-      { name: "NASA Live TV", desc: "IPTV · Vũ trụ & Trạm ISS 24/7", tag: "NASA", topic: "nature", world: true, worldCategory: "documentary", ytChannel: "UCLA_DiR1FfKNvjuUpBHmylQ", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8", "https://www.youtube-nocookie.com/embed/21X5lGlDOfg?autoplay=1&enablejsapi=1"] },
+      { name: "NASA Live TV", desc: "IPTV · Vũ trụ & Trạm ISS 24/7", tag: "NASA", topic: "nature", world: true, worldCategory: "documentary", ytChannel: "UCLA_DiR1FfKNvjuUpBHmylQ", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8", "https://www.youtube.com/embed/21X5lGlDOfg?autoplay=1&enablejsapi=1"] },
       { name: "History Asia", desc: "IPTV · Khám phá Lịch sử", tag: "HIS", topic: "nature", world: true, worldCategory: "documentary", types: ["hls"], urls: ["https://freem3u.xyz/api/live/play.m3u8?vid=9856"] },
       { name: "True History", desc: "IPTV · Tài liệu Lịch sử Thế giới", tag: "HIST", topic: "nature", world: true, worldCategory: "documentary", types: ["hls"], urls: ["https://linear-188.frequency.stream/dist/glewedtv/188/hls/master/playlist.m3u8"] },
       { name: "True Crime Now", desc: "IPTV · Hồ sơ Điều tra", tag: "CRIME", topic: "nature", world: true, worldCategory: "documentary", types: ["hls"], urls: ["https://amg00376-magellan-amg00376c12-samsung-au-1725.playouts.now.amagi.tv/playlist/amg00376-magellantv-truecrimenowaunzin-samsungau/playlist.m3u8"] },
       { name: "Xplore TV", desc: "IPTV · Khám phá Thiên nhiên", tag: "XPLORE", topic: "nature", world: true, worldCategory: "outdoor", types: ["hls"], urls: ["https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00111-hearstmediaprod-xploreintlnl-samsungnl/playlist.m3u8"] },
-      { name: "Thiên Nhiên 4K", desc: "Phong cảnh Thiên nhiên 4K", tag: "4K", topic: "nature", ytChannel: "UCFEkwFTrP1WrQym33cul9qQ", types: ["iframe"], urls: ["https://www.youtube-nocookie.com/embed/hvBjoRrCEZ8?autoplay=1&enablejsapi=1"] },
-      { name: "Scenic Relaxation 4K", desc: "Khám phá Thế giới 4K", tag: "4K", topic: "nature", ytChannel: "UCDG3PA6FkeNjCG8KzbQsOQA", types: ["iframe"], urls: ["https://www.youtube-nocookie.com/embed/44DDeLbHs3w?autoplay=1&enablejsapi=1"] }
+      { name: "Thiên Nhiên 4K", desc: "Phong cảnh Thiên nhiên 4K", tag: "4K", topic: "nature", ytChannel: "UCFEkwFTrP1WrQym33cul9qQ", types: ["iframe"], urls: ["https://www.youtube.com/embed/hvBjoRrCEZ8?autoplay=1&enablejsapi=1"] },
+      { name: "Scenic Relaxation 4K", desc: "Khám phá Thế giới 4K", tag: "4K", topic: "nature", ytChannel: "UCDG3PA6FkeNjCG8KzbQsOQA", types: ["iframe"], urls: ["https://www.youtube.com/embed/44DDeLbHs3w?autoplay=1&enablejsapi=1"] }
     ]
   },
   {
     group: "📰 Tin tức & Tài chính Quốc tế",
     list: [
-      { name: "CNA Live (Singapore)", desc: "IPTV · Tin tức Châu Á 24/7", tag: "CNA", topic: "news", world: true, ytChannel: "UC83jt4dlz1Gjl58fzQrrKZg", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8", "https://www.youtube-nocookie.com/embed/fSUMKrxPEd8?autoplay=1&enablejsapi=1"] },
+      { name: "CNA Live (Singapore)", desc: "IPTV · Tin tức Châu Á 24/7", tag: "CNA", topic: "news", world: true, ytChannel: "UC83jt4dlz1Gjl58fzQrrKZg", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8", "https://www.youtube.com/embed/fSUMKrxPEd8?autoplay=1&enablejsapi=1"] },
       { name: "DW News (Đức)", desc: "IPTV · Tin tức Châu Âu (EN)", tag: "DW", topic: "news", world: true, ytChannel: "UCknLrEdhRCp1aegoMqRaCZg", types: ["hls", "yt-auto"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8", "UCknLrEdhRCp1aegoMqRaCZg"] },
       { name: "France 24 HD", desc: "IPTV · Tin tức Pháp & Quốc tế", tag: "F24", topic: "news", world: true, ytChannel: "UCQfwfsi5VrQ8yKZ-UWmAEFg", types: ["hls", "yt-auto"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://live.france24.com/hls/live/2037179-b/F24_EN_HI_HLS/master_5000.m3u8", "UCQfwfsi5VrQ8yKZ-UWmAEFg"] },
       { name: "NHK World Japan", desc: "IPTV · Truyền hình Nhật Bản", tag: "NHK", topic: "news", world: true, types: ["hls"], urls: ["https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"] },
-      { name: "ABC News Australia", desc: "IPTV · Tin tức Úc 24/7", tag: "ABC", topic: "news", world: true, ytChannel: "UCpgHQVWPAQugEE_G_JmFzbw", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8", "https://www.youtube-nocookie.com/embed/vOTiJkg1voo?autoplay=1&enablejsapi=1"] },
+      { name: "ABC News Australia", desc: "IPTV · Tin tức Úc 24/7", tag: "ABC", topic: "news", world: true, ytChannel: "UCpgHQVWPAQugEE_G_JmFzbw", types: ["hls", "iframe"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8", "https://www.youtube.com/embed/vOTiJkg1voo?autoplay=1&enablejsapi=1"] },
       { name: "Sky News AU", desc: "IPTV · Thời sự Úc", tag: "SKY", topic: "news", world: true, types: ["hls"], urls: ["https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8"] },
       { name: "Bloomberg TV", desc: "IPTV · Tài chính Toàn cầu", tag: "BB", topic: "news", world: true, types: ["hls"], urls: ["https://www.bloomberg.com/media-manifest/streams/aus.m3u8"] },
       { name: "Al Jazeera English", desc: "IPTV · Thời sự Quốc tế", tag: "AJ", topic: "news", world: true, ytChannel: "UCNye-wNBqNL5ZzHSJj3l8Bg", types: ["hls", "yt-auto"], sourceNames: ["Server 1 (HLS)", "Server 2 (YouTube)"], urls: ["https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8", "UCNye-wNBqNL5ZzHSJj3l8Bg"] },
@@ -1114,9 +1123,9 @@ var staticDb = [
     group: "🎭 Giải trí, Âm nhạc & Phong cách sống",
     list: [
       { name: "MixTV HD", desc: "IPTV · Giải trí tổng hợp", tag: "MIXTV", topic: "entertainment", world: true, worldCategory: "entertainment", types: ["hls"], urls: ["https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8"] },
-      { name: "Synthwave Radio", desc: "Âm nhạc Lofi Gaming & Chill", tag: "SYNTH", topic: "entertainment", ytChannel: "UCSJ4gkVC6NrvII8umztf0Ow", types: ["iframe"], urls: ["https://www.youtube-nocookie.com/embed/4xDzrJKXOOY?autoplay=1&enablejsapi=1"] },
-      { name: "Chillhop Radio", desc: "Âm nhạc Jazzy & Lofi Hip Hop", tag: "CHILL", topic: "entertainment", ytChannel: "UCOxqgCwgOqC2lMqC5nnIiyw", types: ["iframe"], urls: ["https://www.youtube-nocookie.com/embed/5yx6BWlEVcY?autoplay=1&enablejsapi=1"] },
-      { name: "Vatican Media Live", desc: "Truyền hình Trực tiếp Vatican", tag: "VATICAN", topic: "entertainment", ytChannel: "UC7E-IN3IqYj_NzF0H5M6D6Q", types: ["iframe", "yt-auto"], urls: ["https://www.youtube-nocookie.com/embed/EEM7a3mHMR4?autoplay=1&enablejsapi=1", "UC7E-IN3IqYj_NzF0H5M6D6Q"] }
+      { name: "Synthwave Radio", desc: "Âm nhạc Lofi Gaming & Chill", tag: "SYNTH", topic: "entertainment", ytChannel: "UCSJ4gkVC6NrvII8umztf0Ow", types: ["iframe"], urls: ["https://www.youtube.com/embed/4xDzrJKXOOY?autoplay=1&enablejsapi=1"] },
+      { name: "Chillhop Radio", desc: "Âm nhạc Jazzy & Lofi Hip Hop", tag: "CHILL", topic: "entertainment", ytChannel: "UCOxqgCwgOqC2lMqC5nnIiyw", types: ["iframe"], urls: ["https://www.youtube.com/embed/5yx6BWlEVcY?autoplay=1&enablejsapi=1"] },
+      { name: "Vatican Media Live", desc: "Truyền hình Trực tiếp Vatican", tag: "VATICAN", topic: "entertainment", ytChannel: "UC7E-IN3IqYj_NzF0H5M6D6Q", types: ["iframe", "yt-auto"], urls: ["https://www.youtube.com/embed/EEM7a3mHMR4?autoplay=1&enablejsapi=1", "UC7E-IN3IqYj_NzF0H5M6D6Q"] }
     ]
   }
 ];
@@ -1412,10 +1421,6 @@ function getChannelAvatarSpec(ch) {
   var sctv = /^sctv(\d{1,2})$/.exec(key);
   if (sctv) return {top:'SCTV', main:sctv[1], bg1:'#172554', bg2:'#1d4ed8', bars:['#f97316']};
 
-  // VTC channels
-  var vtc = /^vtc(\d{1,2})$/.exec(key);
-  if (vtc) return {top:'VTC', main:vtc[1], bg1:'#0f172a', bg2:'#1e40af', bars:['#ef4444','#38bdf8']};
-
   // VTVcab ON channels
   if (/^on[a-z]/.test(key) || (ch && ch.vnCategory === 'vtvcab')) {
     var onSub = String((ch && ch.name) || '').replace(/^VTVcab\s*/i, '').replace(/^ON\s+/i, '').trim().split(/\s+/)[0].toUpperCase().slice(0, 6) || 'TV';
@@ -1539,15 +1544,15 @@ function vnCategoryOf(name,group,id) {
   if(isVTVcabName(name,id))return 'vtvcab';
   if(/^(?:vtv|antv|qpvn|vietnamtoday|vietnamtv|quochoitv|truyenhinhquochoi)/.test(n))return 'national';
   if(/^(?:htv|htvc|htvthethao)/.test(n))return 'htv';
-  if(/^(?:sctv|vtc|viechannel|tvb)/.test(n))return 'cable';
+  if(/^(?:sctv|viechannel|tvb)/.test(n))return 'cable';
   if(/^(?:thvl|hanoi|hanoitv|hanoionline|dn1|dn2|dongnai|cantho|dakt|daklak|daknong|danang|khanhhoa|nghean|caobang|thainguyen|dienbien|hungyen|angiang|binhduong|binhthuan|bacgiang|bacninh|binhdinh|bentre|baria|vungtau|hue|thua|lamdong|laocai|langson|longan|tayning|taybinh|phutho|quang|thanhhoa|tuyenquang|haiphong|haiduong|kiengiang|soctrang|travinh|tiengiang|haugiang|vinhlong|baclieu|camau|hatinh|ninhthuan|ninhbinh|namdinh|hoabinh|yenbai|sonla|laichau|vietnamlocal)/.test(n))return 'local';
   if(/\b(local|regional|province|tinh|dia phuong)\b/i.test(h))return 'local';
-  if(/\b(?:sctv|vtc|on television|cable)\b/i.test(h))return 'cable';
+  if(/\b(?:sctv|on television|cable)\b/i.test(h))return 'cable';
   if(/\b(?:news|national|general)\b/i.test(h) && /vtv|news|vietnam/.test(n))return 'national';
   return 'other';
 }
 function vnGroupTitle(category) {
-  return ({national:'🇻🇳 VTV & Truyền hình toàn quốc',htv:'🏙️ HTV, HTVC & Truyền hình TP.HCM',vtvcab:'📡 VTVcab / ON · Truyền hình cáp',cable:'📺 VTC, SCTV & Truyền hình cáp',local:'📍 Truyền hình địa phương Việt Nam',other:'✨ Kênh Việt Nam khác'})[category] || '✨ Kênh Việt Nam khác';
+  return ({national:'🇻🇳 VTV & Truyền hình toàn quốc',htv:'🏙️ HTV, HTVC & Truyền hình TP.HCM',vtvcab:'📡 VTVcab / ON · Truyền hình cáp',cable:'📺 SCTV & Truyền hình cáp',local:'📍 Truyền hình địa phương Việt Nam',other:'✨ Kênh Việt Nam khác'})[category] || '✨ Kênh Việt Nam khác';
 }
 var VN_CATEGORY_ORDER={national:0,htv:1,vtvcab:2,cable:3,local:4,other:5};
 var VTVCAB_ORDER_KEYS = VTVCAB_CHANNEL_ORDER.map(function(name){return vnChannelKey(name);});
@@ -1576,9 +1581,8 @@ function vietnamOrderKey(ch){
     return index>=0?index:500;
   }
   if(cat==='cable'){
-    var cable=/^(vtc|sctv)(\d{1,2})$/.exec(n);
-    if(cable)return (cable[1]==='vtc'?100:200)+Number(cable[2]);
-    if(n.indexOf('vtc')===0)return 150;
+    var cable=/^(sctv)(\d{1,2})$/.exec(n);
+    if(cable)return 200+Number(cable[2]);
     if(n.indexOf('sctv')===0)return 250;
     if(n.indexOf('on')===0)return 300;
     return 400;
@@ -1703,7 +1707,7 @@ function start() {
     lastId:readJSON('last', ''), theme:readJSON('theme', null),
     layoutPref:readJSON('layout_mode', 'auto') || 'auto', activeDevice:'pc',
     lowLatency:readJSON('low_latency', true)!==false,
-    autoNext:readJSON('autonext',true)!==false, nearestGood:readJSON('nearestGood',true)!==false, autoHide:readJSON('autohide',true)!==false,
+    autoNext:readJSON('autonext',true)!==false, nearestGood:readJSON('nearestGood',true)!==false, autoHide:readJSON('autohide',true)!==false, autoExpand:readJSON('autoexpand',true)!==false, logoPreloading:false,
     mobilePane:'channels', mobileOpenGroups:new Set(), mobileGroupsTouched:false, mobileIdleTimer:null,
     crop:readJSON('crop', {}) || {}, verifyCentered:false, verifyTimer:null, lastRender:0, resolving:0, failedAuto:new Set(), failHandledToken:-1,
     triedServers:new Set(), lastChannelTried:null, healthTimer:null, lastAdvanceAt:0, lastPosition:null, progressSeconds:0, stallRecoveryUsed:false, stableConfirmed:false,
@@ -1764,12 +1768,120 @@ function start() {
       pushUrl(ch.logo);
       var key = vnChannelKey(ch.name);
       if (key && state.logoLookup[key]) pushUrl(state.logoLookup[key]);
+      if (key && PRELOADED_OFFICIAL_LOGOS[key]) pushUrl(PRELOADED_OFFICIAL_LOGOS[key]);
       if (ch.worldId) {
         var wid = 'id:' + normalize(ch.worldId);
         if (state.logoLookup[wid]) pushUrl(state.logoLookup[wid]);
       }
     }
     return list;
+  }
+  var PRELOADED_OFFICIAL_LOGOS = {
+    vtv1: 'https://upload.wikimedia.org/wikipedia/commons/6/66/VTV1_logo_2013_final.svg',
+    nasa: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NASA_logo.svg/290px-NASA_logo.svg.png'
+  };
+  function hydrateVisibleLogos() {
+    app.querySelectorAll('.chan-btn[data-id], .vert-chan-btn[data-id]').forEach(function (btn) {
+      var ch = state.entries.find(function (c) { return c.id === btn.dataset.id; });
+      if (!ch) return;
+      var curLogo = btn.querySelector('.tv-chan-logo');
+      if (curLogo && !curLogo.classList.contains('tv-logo-loaded')) {
+        var cands = logoCandidatesFor(ch).filter(function (u) { return !failedLogoUrls.has(u); });
+        if (cands.length) curLogo.replaceWith(channelLogoNode(ch));
+      }
+    });
+    var active = findSelected();
+    if (active) {
+      setChannelLogo(el('tv-current-logo'), active);
+      setChannelLogo(el('tv-hud-logo'), active);
+    }
+  }
+  async function preloadOfficialLogos(force) {
+    if (state.logoPreloading || !navigator.onLine) return;
+    var stamp = Number(readJSON('logo_preload_ts_v51', 0)) || 0;
+    var existingCount = Object.keys(state.logoLookup).length;
+    if (!force && existingCount >= 45 && (Date.now() - stamp) < 7 * 86400000) return;
+    state.logoPreloading = true;
+    var updated = false;
+    try {
+      // 1) Fast pass: VN M3U (~40KB) gives instant official logos for Vietnam channels
+      try {
+        var c1 = new AbortController(), t1 = setTimeout(function () { c1.abort(); }, 6000);
+        var r1 = await fetch('https://iptv-org.github.io/iptv/countries/vn.m3u', { mode: 'cors', cache: 'default', signal: c1.signal });
+        clearTimeout(t1);
+        if (r1.ok) {
+          var vnTxt = await r1.text();
+          vnTxt.split(/\r?\n/).forEach(function (line) {
+            if (line.indexOf('#EXTINF:') !== 0) return;
+            var comma = line.indexOf(','), nm = comma >= 0 ? line.slice(comma + 1).trim() : '';
+            var lg = safeLogo(extractM3uAttr(line, ['tvg-logo', 'logo']));
+            var wid = extractM3uAttr(line, ['tvg-id', 'channel-id']);
+            if (nm && lg) {
+              var k = vnChannelKey(nm);
+              if (k && state.logoLookup[k] !== lg) { state.logoLookup[k] = lg; updated = true; }
+              if (wid) { state.logoLookup['id:' + normalize(wid)] = lg; }
+            }
+          });
+          if (updated) { saveLogoCache(); hydrateVisibleLogos(); }
+        }
+      } catch (_) {}
+
+      // 2) Full official pass: IPTV-org channels.json + logos.json for ALL Vietnam & International channels
+      var wantedKeys = new Set();
+      state.entries.forEach(function (ch) {
+        var k = vnChannelKey(ch.name);
+        if (k) wantedKeys.add(k);
+      });
+      var c2 = new AbortController(), t2 = setTimeout(function () { c2.abort(); }, 10000);
+      var pair = await Promise.all([
+        fetch('https://iptv-org.github.io/api/channels.json', { mode: 'cors', cache: 'default', signal: c2.signal }),
+        fetch('https://iptv-org.github.io/api/logos.json', { mode: 'cors', cache: 'default', signal: c2.signal })
+      ]);
+      clearTimeout(t2);
+      if (pair[0].ok && pair[1].ok) {
+        var channels = await pair[0].json();
+        var logos = await pair[1].json();
+        var logoById = new Map();
+        if (Array.isArray(logos)) {
+          for (var i = 0; i < logos.length; i++) {
+            var item = logos[i];
+            if (!item || !item.channel || !item.url) continue;
+            var cleanU = safeLogo(item.url);
+            if (!cleanU) continue;
+            var prev = logoById.get(item.channel);
+            // Prefer PNG/SVG logos with good resolution
+            var score = (/\.svg(?:[?#]|$)/i.test(cleanU) ? 4 : /\.png(?:[?#]|$)/i.test(cleanU) ? 3 : 1) + ((item.width || 0) >= 100 ? 2 : 0);
+            if (!prev || score > prev.score) logoById.set(item.channel, { url: cleanU, score: score });
+          }
+        }
+        var addedAny = false;
+        if (Array.isArray(channels)) {
+          for (var j = 0; j < channels.length; j++) {
+            var c = channels[j];
+            if (!c || !c.id) continue;
+            var foundLogo = logoById.get(c.id);
+            if (!foundLogo) continue;
+            var names = [c.name].concat(Array.isArray(c.alt_names) ? c.alt_names : []);
+            for (var n = 0; n < names.length; n++) {
+              var nk = vnChannelKey(names[n]);
+              if (nk && wantedKeys.has(nk) && !state.logoLookup[nk]) {
+                state.logoLookup[nk] = foundLogo.url;
+                addedAny = true;
+              }
+            }
+          }
+        }
+        saveJSON('logo_preload_ts_v51', Date.now());
+        if (addedAny) {
+          saveLogoCache();
+          state.entriesDirty = true;
+          hydrateVisibleLogos();
+        }
+      }
+    } catch (_) {
+    } finally {
+      state.logoPreloading = false;
+    }
   }
   var failedLogoUrls = new Set();
   function channelLogoNode(ch) {
@@ -1911,7 +2023,13 @@ function start() {
   }
   function closeRenameModal() { state.renameTargetId = null; el('tv-rename-modal').hidden = true; }
   var APP_VERSION = '5.0.0';
-  var APP_UPDATE_URL = 'https://raw.githubusercontent.com/dctruc20/trucblog-tv/main/tv-update.json';
+  var APP_UPDATE_MIRRORS = [
+    { url: 'https://cdn.jsdelivr.net/gh/dctruc20/trucblog-tv@main/tv-update.json', kind: 'json', label: 'jsDelivr CDN' },
+    { url: 'https://raw.githubusercontent.com/dctruc20/trucblog-tv/main/tv-update.json', kind: 'json', label: 'GitHub Raw' },
+    { url: 'https://cdn.jsdelivr.net/gh/dctruc20/trucblog-tv@main/update.json', kind: 'json', label: 'jsDelivr (update.json)' },
+    { url: 'https://raw.githubusercontent.com/dctruc20/trucblog-tv/main/update.json', kind: 'json', label: 'GitHub Raw (update.json)' },
+    { url: 'https://api.github.com/repos/dctruc20/trucblog-tv/releases/latest', kind: 'release', label: 'GitHub Releases' }
+  ];
   function compareSemver(a, b) {
     var pa = String(a || '0').replace(/[^0-9.]/g, '').split('.').map(Number);
     var pb = String(b || '0').replace(/[^0-9.]/g, '').split('.').map(Number);
@@ -1926,27 +2044,65 @@ function start() {
     var m = String(url).trim().match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
     return m ? ('https://raw.githubusercontent.com/' + m[1] + '/' + m[2] + '/' + m[3]) : String(url).trim();
   }
+  function parseLooseJson(text) {
+    var clean = String(text || '').replace(/^\uFEFF/, '').trim().replace(/,\s*([}\]])/g, '$1');
+    return JSON.parse(clean);
+  }
   function closeUpdateModal() { el('tv-update-modal').hidden = true; }
+  async function fetchUpdateManifest(onStep) {
+    var lastStatus = 0, lastErr = '';
+    for (var i = 0; i < APP_UPDATE_MIRRORS.length; i++) {
+      var m = APP_UPDATE_MIRRORS[i];
+      if (onStep) onStep(i, APP_UPDATE_MIRRORS.length, m.label);
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+      try {
+        var sep = m.url.indexOf('?') >= 0 ? '&' : '?';
+        var res = await fetch(m.url + sep + 't=' + Date.now(), { cache: 'no-store', mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
+        lastStatus = res.status;
+        if (!res.ok) continue;
+        var rawText = await res.text();
+        var data = parseLooseJson(rawText);
+        if (m.kind === 'release') {
+          var tag = String((data && data.tag_name) || '').replace(/^v/i, '').trim();
+          if (tag) {
+            return {
+              version: tag,
+              author: 'Trực Blog',
+              notes: String((data && data.body) || '').slice(0, 300),
+              downloadUrl: (data && data.html_url) || 'https://github.com/dctruc20/trucblog-tv/releases/latest',
+              htmlUrl: ''
+            };
+          }
+        } else if (data && data.version) {
+          return data;
+        }
+      } catch (e) {
+        lastErr = (e && e.message) || 'network';
+      } finally {
+        if (tid) clearTimeout(tid);
+      }
+    }
+    var errObj = new Error(lastStatus === 404 ? '404' : (lastErr || 'network'));
+    errObj.httpStatus = lastStatus;
+    throw errObj;
+  }
   async function checkSoftwareUpdate() {
     var modal = el('tv-update-modal'), bar = el('tv-update-bar'), st = el('tv-update-status'),
         notes = el('tv-update-notes'), dl = el('tv-update-download'), retry = el('tv-update-retry');
     el('tv-update-cur-ver').textContent = APP_VERSION;
     st.className = 'tv-update-status';
-    st.textContent = 'Đang kết nối máy chủ cập nhật GitHub...';
-    bar.style.width = '28%';
+    st.textContent = 'Đang kết nối máy chủ cập nhật...';
+    bar.style.width = '18%';
     notes.hidden = true; notes.textContent = '';
     dl.hidden = true; retry.hidden = true;
     modal.hidden = false;
-    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 7500) : null;
     try {
-      var res = await fetch(APP_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store', mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
-      bar.style.width = '68%';
-      st.textContent = 'Đang kiểm tra thông tin phiên bản...';
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      var latest = String((data && data.version) || '').trim();
-      if (!latest) throw new Error('Thiếu thông tin phiên bản');
+      var data = await fetchUpdateManifest(function (idx, total, label) {
+        bar.style.width = Math.min(88, Math.round(20 + ((idx + 1) / total) * 65)) + '%';
+        st.textContent = 'Đang kiểm tra qua ' + label + '...';
+      });
+      var latest = String(data.version || '').trim();
       bar.style.width = '100%';
       if (compareSemver(latest, APP_VERSION) > 0) {
         st.className = 'tv-update-status is-available';
@@ -1956,7 +2112,7 @@ function start() {
         if (data.notes) noteLines.push('Nội dung: ' + data.notes);
         if (noteLines.length) { notes.textContent = noteLines.join('\n'); notes.hidden = false; }
         var targetUrl = (data.downloadUrl && validUrl(data.downloadUrl)) ? data.downloadUrl : toRawGitHub(data.htmlUrl);
-        if (targetUrl && validUrl(targetUrl)) { dl.href = targetUrl; dl.hidden = false; }
+        if (targetUrl && validUrl(targetUrl)) { dl.href = targetUrl; dl.textContent = '⬇ Tải bản mới'; dl.hidden = false; }
       } else {
         st.className = 'tv-update-status is-latest';
         st.textContent = '✓ Bạn đang dùng bản mới nhất (v' + APP_VERSION + ').';
@@ -1964,10 +2120,19 @@ function start() {
     } catch (err) {
       bar.style.width = '100%';
       st.className = 'tv-update-status is-error';
-      st.textContent = 'Không thể kết nối máy chủ cập nhật. Vui lòng kiểm tra mạng và thử lại.';
+      if (err && err.httpStatus === 404) {
+        st.textContent = 'Chưa tìm thấy tệp tv-update.json trên GitHub (dctruc20/trucblog-tv).';
+        notes.textContent = 'Hãy đảm bảo kho dctruc20/trucblog-tv đang ở chế độ Public và đã tạo tệp tv-update.json ở nhánh main.';
+        notes.hidden = false;
+      } else {
+        st.textContent = 'Không thể kết nối máy chủ cập nhật lúc này.';
+        notes.textContent = 'Kiểm tra kết nối Internet hoặc mở trực tiếp trang GitHub của Trực Blog để kiểm tra bản mới.';
+        notes.hidden = false;
+      }
+      dl.href = 'https://github.com/dctruc20/trucblog-tv';
+      dl.textContent = '↗ Mở GitHub';
+      dl.hidden = false;
       retry.hidden = false;
-    } finally {
-      if (tid) clearTimeout(tid);
     }
   }
   function applyRenameChannel(id, newName) {
@@ -2491,7 +2656,7 @@ function start() {
     '🇻🇳 VTV & Truyền hình toàn quốc',
     '🏙️ HTV, HTVC & Truyền hình TP.HCM',
     '📡 VTVcab / ON · Truyền hình cáp',
-    '📺 VTC, SCTV & Truyền hình cáp',
+    '📺 SCTV & Truyền hình cáp',
     '📍 Truyền hình địa phương Việt Nam',
     '✨ Kênh Việt Nam khác',
     '📰 Tin tức & Thời sự',
@@ -3253,11 +3418,33 @@ function start() {
     video.onloadedmetadata=function(){if(token===state.token)attemptPlay(token);};
     video.load();
   }
+  function youtubeChannelEmbedUrl(ytChannel) {
+    if (!ytChannel) return '';
+    var key = String(ytChannel).trim();
+    if (/^UC[\w-]{16,}$/.test(key)) {
+      return 'https://www.youtube.com/embed/live_stream?channel=' + encodeURIComponent(key) + '&autoplay=1&playsinline=1&rel=0';
+    }
+    return '';
+  }
   function withYouTubeParams(raw) {
     try {
-      var u=new URL(raw);u.searchParams.set('autoplay','1');u.searchParams.set('enablejsapi','1');u.searchParams.set('playsinline','1');
+      var u=new URL(raw);
+      if (u.hostname === 'www.youtube-nocookie.com' || u.hostname === 'youtube-nocookie.com') {
+        u.hostname = 'www.youtube.com';
+      }
+      u.searchParams.set('autoplay','1');
+      u.searchParams.set('playsinline','1');
+      u.searchParams.set('rel','0');
+      u.searchParams.set('modestbranding','1');
       if(state.muted || !state.interacted)u.searchParams.set('mute','1');
-      if(location.origin && location.origin!=='null')u.searchParams.set('origin',location.origin);
+      var isHttp = location.protocol === 'https:' || location.protocol === 'http:';
+      if(isHttp && location.origin && location.origin!=='null'){
+        u.searchParams.set('enablejsapi','1');
+        u.searchParams.set('origin',location.origin);
+      } else {
+        u.searchParams.delete('enablejsapi');
+        u.searchParams.delete('origin');
+      }
       return u.toString();
     } catch(_){return raw;}
   }
@@ -3312,10 +3499,12 @@ function start() {
       setLoadingOverlay(false);state.playing=true;scheduleMobileHide();
       if(wrap.classList.contains('xemtv-mode'))showXemTVInfo(token);
       if(isYouTube(iframe.src)){
+        clearTimeout(state.watchdog);
+        setSignal('good','YouTube LIVE');
         try{iframe.contentWindow.postMessage(JSON.stringify({event:'listening',id:'tv-embed-'+token}),new URL(iframe.src).origin);}catch(_){}
         if (!state.interacted || state.muted) {
           state.iframeNeedsSound = true;updateMuteUI();
-          toast('🔇 Video YouTube đang tạm tắt tiếng — Nhấn nút đỏ để bật tiếng!', 2800);
+          toast('🔇 Video YouTube đang tạm tắt tiếng — Nhấn nút đỏ để bật tiếng!', 2400);
         } else {
           setTimeout(function () {
             if (token === state.token) { youtubeCommand('unMute'); youtubeCommand('setVolume', [state.volume || 100]); }
@@ -3338,7 +3527,7 @@ function start() {
     iframe.onerror=function(){if(token===state.token)failSource(token,'Trang ph\u00E1t kh\u00F4ng cho ph\u00E9p nh\u00FAng v\u00E0o iframe.');};
     iframe.src=isYouTube(url)?withYouTubeParams(url):url;
     if(wrap.classList.contains('xemtv-mode'))requestAnimationFrame(fitXemTVIframe);
-    armWatchdog(token,6500,'Ngu\u1ED3n nh\u00FAng ph\u1EA3n h\u1ED3i qu\u00E1 ch\u1EADm.');
+    armWatchdog(token,isYouTube(url)?12000:6500,'Nguồn nhúng phản hồi quá chậm.');
   }
   async function resolveYouTubeLiveId(channel) {
     if(!channel)return null;
@@ -3363,21 +3552,31 @@ function start() {
   async function repairYoutube(token,manual) {
     if(state.resolving===token)return;
     var ch=findSelected();if(!ch || !ch.ytChannel)return;
+    var directLive = youtubeChannelEmbedUrl(ch.ytChannel);
+    if (directLive && (!manual || state.currentURL !== directLive)) {
+      el('tv-player-error').hidden=true;
+      if(state.hls){try{state.hls.destroy();}catch(_){}state.hls=null;}
+      try{video.pause();}catch(_){}
+      state.activeType='iframe';
+      startIframe(directLive,'iframe',token);
+      if (manual) toast('⚡ Đã chuyển sang luồng YouTube Live trực tiếp',1800);
+      return;
+    }
     state.resolving=token;
     setLoadingOverlay(true, 'Đang dò sóng YouTube Live...', channelDisplayName(ch));
     var id=await resolveYouTubeLiveId(ch.ytChannel);
     if(state.resolving===token)state.resolving=0;if(token!==state.token)return;
     if(id){
-      var target='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&enablejsapi=1';
+      var target='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1';
       el('tv-player-error').hidden=true;
       if(state.hls){try{state.hls.destroy();}catch(_){}state.hls=null;}
       try{video.pause();}catch(_){}
       state.activeType='iframe';startIframe(target,'iframe',token);
-      toast('\u0110\u00E3 k\u1EBFt n\u1ED1i YouTube Live',1600);
+      toast('Đã kết nối YouTube Live',1600);
     } else if(manual){
       setLoadingOverlay(false);
-      showError('Kh\u00F4ng t\u00ECm th\u1EA5y phi\u00EAn Live c\u00F4ng khai. H\u00E3y th\u1EED ngu\u1ED3n kh\u00E1c ho\u1EB7c m\u1EDF trang k\u00EAnh g\u1ED1c.');
-    } else failSource(token,'Kh\u00F4ng th\u1EC3 x\u00E1c \u0111\u1ECBnh bu\u1ED5i livestream m\u1EDBi tr\u00EAn YouTube.');
+      showError('Không tìm thấy phiên Live công khai. Bạn có thể bấm "Mở nguồn gốc" để xem trên YouTube.');
+    } else failSource(token,'Không thể xác định buổi livestream mới trên YouTube.');
   }
 
   function playChannel(id,serverIndex,fromAuto,explicitServer) {
@@ -3477,7 +3676,7 @@ function start() {
         var meta=pending;pending=null;
         if(!/^https:\/\//i.test(line) || /\.(?:html?|php)(?:[?#]|$)/i.test(line))return;
         if(!meta.name || meta.name.length<2)return;
-        if(vnChannelKey(meta.name)==='vtv6')return;
+        var _kCheck=vnChannelKey(meta.name);if(_kCheck==='vtv6'||/^vtc\d*$/.test(_kCheck))return;
         if(/^(?:vtv can tho|vtv cần thơ)/i.test(meta.name))meta.name='VTV10 HD';
         var type=streamKind(line,'hls');
         raw.push({name:meta.name,logo:meta.logo,worldId:meta.id,desc:'IPTV-org · '+(meta.group||'Kênh tiếng Việt'),
@@ -3610,6 +3809,7 @@ function start() {
     toast('↻ Đang cập nhật danh sách kênh...', 2600);
     var vnRes = {ok:false}, worldRes = {ok:false};
     try {
+      preloadOfficialLogos(true);
       if(state.activeDevice==='tv'){
         vnRes = await syncVietnam(false, true);
         worldRes = await syncIPTV(false, true);
@@ -3896,6 +4096,7 @@ function start() {
         });
       }
     }catch(_){}
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); }, true);
     app.addEventListener('pointerdown', unlockAudioOnGesture, {passive:true});
     app.addEventListener('keydown', unlockAudioOnGesture, {passive:true});
 
@@ -3969,10 +4170,16 @@ function start() {
       if (favBtn && favBtn.dataset.favId) { stop(e); toggleFavorite(favBtn.dataset.favId); return; }
       var chanBtn = e.target.closest('.chan-btn');
       if (chanBtn && chanBtn.dataset.id) {
-        if(state.activeDevice==='tv'){state.userExpandedPanel=true;clearTimeout(state.tvImmersiveTimer);}
         state.manualLockId=chanBtn.dataset.id;
         if(state.activeDevice==='mobile' && !state.editMode){state.mobilePane='';syncMobilePane();}
         playChannel(chanBtn.dataset.id, 0);
+        if(state.autoExpand && !state.editMode){
+          app.classList.add('panel-collapsed');
+          app.classList.remove('sidebar-peek');
+          state.userExpandedPanel=false;
+          if(state.activeDevice==='mobile'){state.mobilePane='';syncMobilePane();}
+          showUI();
+        }
       }
     });
 
@@ -4027,8 +4234,38 @@ function start() {
     app.querySelectorAll('[data-mobile-pane]').forEach(function(button){
       button.addEventListener('click',function(){setMobilePane(button.dataset.mobilePane);});
     });
+    var sidebarEl = app.querySelector('.tv-sidebar-panel'), edgeEl = el('tv-edge-trigger'), peekHideTimer = null;
+    function openSidebarPeek() {
+      if (!app.classList.contains('panel-collapsed') || state.activeDevice === 'mobile') return;
+      clearTimeout(peekHideTimer);
+      app.classList.add('sidebar-peek');
+    }
+    function scheduleSidebarPeekHide(delayMs) {
+      clearTimeout(peekHideTimer);
+      if (!app.classList.contains('panel-collapsed') || !app.classList.contains('sidebar-peek')) return;
+      peekHideTimer = setTimeout(function () {
+        if (state.editMode || !el('tv-settings-panel').hidden || !el('tv-rename-modal').hidden || !el('tv-update-modal').hidden) return;
+        var f = document.activeElement;
+        if (f && sidebarEl.contains(f) && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) return;
+        app.classList.remove('sidebar-peek');
+      }, delayMs || 950);
+    }
+    if (edgeEl) {
+      edgeEl.addEventListener('pointerenter', openSidebarPeek, {passive:true});
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (!app.classList.contains('panel-collapsed') || state.activeDevice === 'mobile') return;
+      var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      if (e.clientX >= vw - 16) {
+        openSidebarPeek();
+      } else if (app.classList.contains('sidebar-peek') && !sidebarEl.contains(e.target) && e.clientX < vw - sidebarEl.offsetWidth - 28) {
+        scheduleSidebarPeekHide(700);
+      }
+    }, {passive:true});
+    sidebarEl.addEventListener('pointerenter', function () { clearTimeout(peekHideTimer); }, {passive:true});
+    sidebarEl.addEventListener('pointerleave', function () { scheduleSidebarPeekHide(850); }, {passive:true});
     ['pointerdown','touchmove','input','scroll'].forEach(function(type){
-      app.querySelector('.tv-sidebar-panel').addEventListener(type,scheduleMobileHide,{passive:true});
+      sidebarEl.addEventListener(type,scheduleMobileHide,{passive:true});
     });
     function goNumber(){var number=parseInt(el('input-channel').value,10);var ch=state.entries.find(function(c){return c.num===number;});if(ch){state.manualLockId=ch.id;playChannel(ch.id,0);el('input-channel').value='';}else toast('Kh\u00F4ng c\u00F3 k\u00EAnh s\u1ED1 n\u00E0y',1800);}
     el('btn-go').addEventListener('click',goNumber);
@@ -4131,7 +4368,7 @@ function start() {
     el('smart-btn-server').addEventListener('click', cycleCurrentServer);
     el('smart-btn-sidebar').addEventListener('click', function () { togglePanelByUser(); });
 
-    el('tv-auto-next').checked=state.autoNext;el('tv-nearest-good').checked=state.nearestGood;el('tv-auto-hide').checked=state.autoHide;
+    el('tv-auto-next').checked=state.autoNext;el('tv-nearest-good').checked=state.nearestGood;el('tv-auto-hide').checked=state.autoHide;el('tv-auto-expand').checked=state.autoExpand;el('tv-auto-expand').addEventListener('change',function(e){state.autoExpand=e.target.checked;saveJSON('autoexpand',state.autoExpand);});
     el('tv-auto-audit').checked=state.autoAudit;el('tv-auto-prune').checked=state.autoPrune;el('tv-low-latency').checked=state.lowLatency;
     el('tv-nearest-good').addEventListener('change',function(e){state.nearestGood=e.target.checked;saveJSON('nearestGood',state.nearestGood);});
     el('tv-auto-next').addEventListener('change',function(e){state.autoNext=e.target.checked;saveJSON('autonext',state.autoNext);});
@@ -4277,9 +4514,9 @@ function start() {
       if((key==='ArrowRight'||key==='ArrowLeft') && state.activeDevice==='tv' && (target===wrap || target===document.body || target===document.documentElement)){
         stop(e);if(key==='ArrowRight')openQuickList(true);else togglePanelByUser(false);return;
       }
-      if(isOK && state.activeDevice==='tv'){
-        if(target && target.tagName==='BUTTON')return;
-        if(target===wrap || target===document.body || target===document.documentElement){stop(e);openQuickList(true);return;}
+      if(isOK){
+        if(target && (target.tagName==='BUTTON' || target.tagName==='A'))return;
+        if(!quick){stop(e);openQuickList(true);return;}
       }
       if(key==='t'||key==='T'){stop(e);cycleDeviceMode();return;}
       if(key==='s'||key==='S'){stop(e);cycleCurrentServer();return;}
@@ -4316,7 +4553,15 @@ function start() {
       if(iframe.hidden || !isYouTube(iframe.src) || e.source!==iframe.contentWindow)return;
       if(!/^https:\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)$/.test(e.origin))return;
       var d=e.data;try{if(typeof d==='string')d=JSON.parse(d);}catch(_){return;}
-      if(d && d.event==='onError')failSource(state.token,'YouTube t\u1EEB ch\u1ED1i ph\u00E1t video n\u00E0y.');
+      if(d && d.event==='onError'){
+        var ytCh=findSelected();
+        var fallbackLive=ytCh ? youtubeChannelEmbedUrl(ytCh.ytChannel) : '';
+        if(fallbackLive && state.currentURL.indexOf('live_stream?channel=')===-1){
+          state.activeType='iframe';startIframe(fallbackLive,'iframe',state.token);
+        } else {
+          failSource(state.token,'YouTube từ chối phát video này (hãy thử nguồn khác hoặc mở trực tiếp YouTube).');
+        }
+      }
       if(d && d.event==='onStateChange'){
         var status=typeof d.info==='number'?d.info:Number(d.info);
         if(status===1){var token=state.token;state.playing=true;setLoadingOverlay(false);clearTimers();setSignal('good','YouTube LIVE');el('tv-player-error').hidden=true;updateMuteUI();setTimeout(function(){if(token===state.token&&state.playing)confirmStableSource(token);},5000);}
@@ -4339,6 +4584,7 @@ function start() {
   initEvents();
   syncMobilePane();scheduleMobileHide();
   renderChannels();
+  preloadOfficialLogos(false);
   if(!vietnamFresh){
     setTimeout(function(){if(!document.hidden && navigator.onLine && !state.vnImporting)syncVietnam(true, true);},state.activeDevice==='tv'?19000:7500);
   }
