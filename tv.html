@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TrucBlog TV Pro · Xem TV Online sắc nét, Tốc độ cao</title>
+<title>TrucBlog TV Pro v50 · Giao diện tinh gọn, Avatar sắc nét, Tối ưu tốc độ</title>
 <link crossorigin="anonymous" href="https://cdn.jsdelivr.net" rel="preconnect">
 <link href="https://vtvgolive-failover.vtvdigital.vn" rel="preconnect">
 <link href="https://live.thvli.vn" rel="preconnect">
@@ -189,6 +189,7 @@
         </div>
         <div class="header-actions-right">
           <button aria-label="Đổi chế độ thiết bị (Tự động / PC / Mobile / Smart TV)" id="tv-device-mode-btn" title="Chế độ thiết bị: Tự động / PC / Mobile / Smart TV (Phím T)" type="button">✨ Tự động</button>
+          <button aria-label="Kiểm tra cập nhật phần mềm" id="tv-app-update-btn" title="Cập nhật phần mềm (v5.0.0)" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button>
           <button aria-label="Cài đặt" aria-controls="tv-settings-panel" aria-expanded="false" id="tv-settings-btn" title="Mở/đóng Cài đặt" type="button">⚙</button>
           <button aria-label="Đổi giao diện sáng tối" id="tv-theme-btn" title="Giao diện sáng/tối" type="button">☾</button>
           <button aria-label="Về trang chủ TrucBlog.com" id="tv-global-close" title="Về trang chủ TrucBlog.com" type="button">⌂ <span class="tv-close-label">Trang chủ</span></button>
@@ -208,7 +209,7 @@
           <button aria-pressed="false" id="btn-favorites" type="button">♡ Yêu thích</button>
           <button aria-pressed="false" id="btn-vietnam" title="Tất cả kênh Việt Nam có nguồn công khai" type="button">🇻🇳 Việt Nam</button>
           <button aria-pressed="false" id="btn-world" title="Các kênh quốc tế từ IPTV-org" type="button">🌍 Quốc tế</button>
-          <button id="btn-sync" title="Làm mới IPTV-org và cập nhật nguồn phát kênh Việt Nam" type="button"><span class="btn-spin-ico" aria-hidden="true">↻</span><span class="btn-lbl">Cập nhật</span></button>
+          <button id="btn-sync" title="Làm mới IPTV-org và cập nhật nguồn phát kênh Việt Nam" type="button"><span class="btn-spin-ico" aria-hidden="true">↻</span><span class="btn-lbl">Cập nhật kênh</span></button>
         </nav>
         <div hidden="" id="tv-vn-filter">
           <label for="tv-vn-category">Nhóm VN</label>
@@ -283,6 +284,7 @@
         <label><input checked="" id="tv-low-latency" type="checkbox" /> Ưu tiên chuyển nguồn nhanh (phụ thuộc mạng)</label>
         <div class="settings-quick-row">
           <button id="tv-settings-edit-channels" type="button">✎ Sửa tên & di chuyển vị trí kênh</button>
+          <button id="tv-settings-check-update" type="button">⬇ Kiểm tra cập nhật phần mềm (v5.0.0 · Trực Blog)</button>
         </div>
         <details id="tv-curated-manager">
           <summary>⭐ Quản lý Kênh chọn lọc</summary>
@@ -334,6 +336,25 @@
           <button class="tv-rename-save" type="submit">✓ Lưu tên</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Hộp thoại kiểm tra & cập nhật phần mềm -->
+  <div hidden="" id="tv-update-modal" role="dialog" aria-modal="true" aria-labelledby="tv-update-title">
+    <div class="tv-update-card">
+      <div class="tv-update-header">
+        <strong id="tv-update-title">⬇ Cập nhật phần mềm</strong>
+        <button aria-label="Đóng hộp thoại cập nhật" id="tv-update-close" type="button">✕</button>
+      </div>
+      <div class="tv-update-meta">TrucBlog TV Pro · Phiên bản <strong id="tv-update-cur-ver">5.0.0</strong> · Tác giả: <strong>Trực Blog</strong></div>
+      <div class="tv-update-progress" aria-hidden="true"><span id="tv-update-bar"></span></div>
+      <div class="tv-update-status" id="tv-update-status" aria-live="polite">Đang chuẩn bị kiểm tra...</div>
+      <div class="tv-update-notes" hidden="" id="tv-update-notes"></div>
+      <div class="tv-update-actions">
+        <button id="tv-update-retry" hidden="" type="button">↻ Thử lại</button>
+        <a id="tv-update-download" hidden="" href="https://github.com/dctruc20/trucblog-tv/releases/latest" target="_blank" rel="noopener noreferrer">⬇ Tải bản mới</a>
+        <button id="tv-update-ok" type="button">Đóng</button>
+      </div>
     </div>
   </div>
 </div>
@@ -604,19 +625,42 @@ body.tv-app-active > :not(#tv-pro-app):not(script):not(style):not(link),
 #tv-pro-app .tv-sidebar-panel{display:flex;min-height:0;min-width:0;flex-direction:column;gap:7px;padding:10px;background:var(--bg-sec);border:1px solid var(--btn-border);border-radius:13px;overflow:hidden}
 #tv-pro-app #tv-app-header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:7px;border-bottom:1px solid var(--btn-border);min-height:36px}
 #tv-pro-app #tv-app-header .brand-wrap{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
-#tv-pro-app #tv-app-header .brand{display:inline-flex;align-items:center;gap:6px;color:var(--text-main);font-size:14.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+#tv-pro-app #tv-app-header .brand{display:inline-flex;align-items:center;gap:5px;color:var(--text-main);font-size:13.5px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
 #tv-pro-app #tv-app-header .brand-home-link{display:none}
-#tv-pro-app #tv-app-header .header-actions-right{display:flex;align-items:center;gap:4px;flex:none}
+#tv-pro-app #tv-app-header .header-actions-right{display:flex;align-items:center;gap:3px;flex:none}
 #tv-pro-app #tv-app-header .header-actions-right button{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  height:28px;min-height:28px;min-width:28px;padding:0 8px;
+  height:26px;min-height:26px;min-width:26px;padding:0 6px;
   border:1px solid var(--btn-border);border-radius:7px;
   background:var(--btn-bg);color:var(--text-main);font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap
 }
 #tv-pro-app #tv-app-header .header-actions-right button:hover{background:var(--btn-hover);border-color:var(--focus)}
-#tv-pro-app #tv-app-header #tv-settings-btn,#tv-pro-app #tv-app-header #tv-theme-btn{width:28px;padding:0;font-size:13.5px}
+#tv-pro-app #tv-app-header :is(#tv-app-update-btn,#tv-settings-btn,#tv-theme-btn,#tv-global-close){width:26px;min-width:26px;height:26px;min-height:26px;padding:0;font-size:13px}
+#tv-pro-app #tv-app-header #tv-app-update-btn{color:#38bdf8;border-color:rgba(56,189,248,.32)}
+#tv-pro-app.light-theme #tv-app-header #tv-app-update-btn{color:#0284c7;border-color:rgba(2,132,199,.3)}
+#tv-pro-app #tv-app-header #tv-app-update-btn:hover{background:#0284c7;border-color:#38bdf8;color:#fff}
+#tv-pro-app .settings-quick-row{display:flex;flex-direction:column;gap:5px}
+#tv-pro-app #tv-settings-check-update{width:100%;height:30px;border:1px solid rgba(16,185,129,.4);border-radius:7px;background:rgba(16,185,129,.12);color:#10b981;font-size:11.5px;font-weight:700}
+#tv-pro-app #tv-settings-check-update:hover{background:#059669;border-color:#10b981;color:#fff}
+#tv-pro-app #tv-update-modal:not([hidden]){position:fixed;inset:0;z-index:230;display:grid;place-items:center;padding:16px;background:rgba(4,8,16,.72)}
+#tv-pro-app .tv-update-card{width:min(400px,100%);padding:15px;border-radius:12px;background:var(--bg-sec);border:1px solid var(--btn-border);box-shadow:0 18px 44px rgba(0,0,0,.55);color:var(--text-main);display:flex;flex-direction:column;gap:9px}
+#tv-pro-app .tv-update-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tv-pro-app .tv-update-header strong{font-size:14px;font-weight:800}
+#tv-pro-app #tv-update-close{width:26px;height:26px;border-radius:6px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text-main);font-weight:800}
+#tv-pro-app .tv-update-meta{font-size:11.5px;color:var(--text-sub)}
+#tv-pro-app .tv-update-progress{height:5px;border-radius:99px;background:var(--btn-bg);overflow:hidden}
+#tv-pro-app #tv-update-bar{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .28s ease}
+#tv-pro-app .tv-update-status{font-size:12.5px;font-weight:700;line-height:1.4;color:var(--text-main)}
+#tv-pro-app .tv-update-status.is-latest{color:#10b981}
+#tv-pro-app .tv-update-status.is-available{color:#38bdf8}
+#tv-pro-app .tv-update-status.is-error{color:var(--accent)}
+#tv-pro-app .tv-update-notes{padding:8px 10px;border-radius:8px;background:var(--bg-card);border:1px solid var(--btn-border);font-size:12px;color:var(--text-sub);line-height:1.45;white-space:pre-line}
+#tv-pro-app .tv-update-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:2px}
+#tv-pro-app .tv-update-actions :is(button,a){height:30px;padding:0 12px;border-radius:7px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text-main);font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#tv-pro-app #tv-update-download{background:var(--accent);border-color:var(--accent);color:#fff}
+#tv-pro-app.light-theme :is(.tv-update-card,.tv-update-header strong){color:#0f172a!important}
 #tv-pro-app #tv-app-header #tv-settings-btn[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-#tv-pro-app #tv-app-header #tv-device-mode-btn{max-width:88px;padding:0 7px;font-size:11px;border-color:rgba(56,189,248,.35);color:#38bdf8;overflow:hidden;text-overflow:ellipsis}
+#tv-pro-app #tv-app-header #tv-device-mode-btn{max-width:74px;padding:0 5px;font-size:10.5px;border-color:rgba(56,189,248,.35);color:#38bdf8;overflow:hidden;text-overflow:ellipsis}
 #tv-pro-app.light-theme #tv-app-header #tv-device-mode-btn{color:#0284c7}
 #tv-pro-app #tv-app-header #tv-global-close{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.1);font-size:13px;padding:0 7px}
 #tv-pro-app #tv-app-header .tv-close-label{display:none}
@@ -1866,6 +1910,66 @@ function start() {
     setTimeout(function () { try { el('tv-rename-input').focus(); el('tv-rename-input').select(); } catch (_) {} }, 30);
   }
   function closeRenameModal() { state.renameTargetId = null; el('tv-rename-modal').hidden = true; }
+  var APP_VERSION = '5.0.0';
+  var APP_UPDATE_URL = 'https://raw.githubusercontent.com/dctruc20/trucblog-tv/main/tv-update.json';
+  function compareSemver(a, b) {
+    var pa = String(a || '0').replace(/[^0-9.]/g, '').split('.').map(Number);
+    var pb = String(b || '0').replace(/[^0-9.]/g, '').split('.').map(Number);
+    for (var i = 0; i < Math.max(pa.length, pb.length, 3); i++) {
+      var na = pa[i] || 0, nb = pb[i] || 0;
+      if (na !== nb) return na > nb ? 1 : -1;
+    }
+    return 0;
+  }
+  function toRawGitHub(url) {
+    if (!url) return '';
+    var m = String(url).trim().match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+    return m ? ('https://raw.githubusercontent.com/' + m[1] + '/' + m[2] + '/' + m[3]) : String(url).trim();
+  }
+  function closeUpdateModal() { el('tv-update-modal').hidden = true; }
+  async function checkSoftwareUpdate() {
+    var modal = el('tv-update-modal'), bar = el('tv-update-bar'), st = el('tv-update-status'),
+        notes = el('tv-update-notes'), dl = el('tv-update-download'), retry = el('tv-update-retry');
+    el('tv-update-cur-ver').textContent = APP_VERSION;
+    st.className = 'tv-update-status';
+    st.textContent = 'Đang kết nối máy chủ cập nhật GitHub...';
+    bar.style.width = '28%';
+    notes.hidden = true; notes.textContent = '';
+    dl.hidden = true; retry.hidden = true;
+    modal.hidden = false;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 7500) : null;
+    try {
+      var res = await fetch(APP_UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store', mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
+      bar.style.width = '68%';
+      st.textContent = 'Đang kiểm tra thông tin phiên bản...';
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var latest = String((data && data.version) || '').trim();
+      if (!latest) throw new Error('Thiếu thông tin phiên bản');
+      bar.style.width = '100%';
+      if (compareSemver(latest, APP_VERSION) > 0) {
+        st.className = 'tv-update-status is-available';
+        st.textContent = '🎉 Đã có bản mới v' + latest + ' (hiện tại v' + APP_VERSION + ')!';
+        var noteLines = [];
+        if (data.author) noteLines.push('Tác giả: ' + data.author);
+        if (data.notes) noteLines.push('Nội dung: ' + data.notes);
+        if (noteLines.length) { notes.textContent = noteLines.join('\n'); notes.hidden = false; }
+        var targetUrl = (data.downloadUrl && validUrl(data.downloadUrl)) ? data.downloadUrl : toRawGitHub(data.htmlUrl);
+        if (targetUrl && validUrl(targetUrl)) { dl.href = targetUrl; dl.hidden = false; }
+      } else {
+        st.className = 'tv-update-status is-latest';
+        st.textContent = '✓ Bạn đang dùng bản mới nhất (v' + APP_VERSION + ').';
+      }
+    } catch (err) {
+      bar.style.width = '100%';
+      st.className = 'tv-update-status is-error';
+      st.textContent = 'Không thể kết nối máy chủ cập nhật. Vui lòng kiểm tra mạng và thử lại.';
+      retry.hidden = false;
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  }
   function applyRenameChannel(id, newName) {
     var ch = state.entries.find(function (c) { return c.id === id; });
     if (!ch) return;
@@ -3303,7 +3407,7 @@ function start() {
       el('tv-volume-slider').title='Dùng thanh âm lượng bên trong iframe hoặc remote TV';
       setChannelLogo(el('tv-xemtv-guide-logo'),ch);
       var link=sourceLink(ch,state.currentURL)||state.currentURL;
-      el('tv-xemtv-source').href=validUrl(link)?link:'https://www.google.com/search?q=https://hd1.xemtv.net/';
+      el('tv-xemtv-source').href=validUrl(link)?link:'https://hd1.xemtv.net/';
     }
     video.controls = state.activeType==='mp4' || state.activeType==='webm';
     setChannelLogo(el('tv-hud-logo'),ch);
@@ -3949,6 +4053,12 @@ function start() {
       var light=!app.classList.contains('light-theme');app.classList.toggle('light-theme',light);app.classList.toggle('dark-theme',!light);state.theme=light?'light':'dark';saveJSON('theme',state.theme);el('tv-theme-btn').textContent=light?'\u2600':'\u263E';
     });
     el('tv-global-close').addEventListener('click',function(){window.location.assign('https://www.trucblog.com/');});
+    el('tv-app-update-btn').addEventListener('click', checkSoftwareUpdate);
+    el('tv-settings-check-update').addEventListener('click', function () { closeSettingsPanel(); checkSoftwareUpdate(); });
+    el('tv-update-close').addEventListener('click', closeUpdateModal);
+    el('tv-update-ok').addEventListener('click', closeUpdateModal);
+    el('tv-update-retry').addEventListener('click', checkSoftwareUpdate);
+    el('tv-update-modal').addEventListener('click', function (e) { if (e.target === el('tv-update-modal')) closeUpdateModal(); });
     el('tv-settings-btn').addEventListener('click', toggleSettingsPanel);
     el('tv-settings-close').addEventListener('click', closeSettingsPanel);
 
@@ -4132,6 +4242,7 @@ function start() {
       var chDown=['ChannelDown','ChanDown','PageDown','MediaPreviousTrack'].indexOf(key)>=0 || code===428 || code===34;
       var isOK=key==='Enter'||key==='OK'||key==='Select'||code===23||code===13;
       var quick=!el('tv-quick-drawer').hidden;
+      if(isBack && !el('tv-update-modal').hidden){stop(e);closeUpdateModal();return;}
       if(isBack && !el('tv-rename-modal').hidden){stop(e);closeRenameModal();return;}
       if(isBack && quick){stop(e);openQuickList(false);try{wrap.focus();}catch(_){}return;}
       if(isBack && !editing){
